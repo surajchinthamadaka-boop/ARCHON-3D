@@ -41,6 +41,29 @@ button{padding:12px;background:#c5a15b;color:#111;border:0;border-radius:7px;fon
 
 <div class="panel">
 <h3>02 — BUILDING DIMENSIONS</h3>
+ <div class="panel">
+<h3>03 — WALL DESIGN</h3>
+
+<label>Wall Length</label>
+<input id="wallL" type="number" value="20">
+
+<label>Wall Height</label>
+<input id="wallH" type="number" value="10">
+
+<label>Wall Thickness</label>
+<input id="wallT" type="number" value="0.5">
+
+<label>Position X</label>
+<input id="wallX" type="number" value="0">
+
+<label>Position Z</label>
+<input id="wallZ" type="number" value="0">
+
+<label>Wall Colour</label>
+<input id="wallColor" type="color" value="#d9b66f">
+
+<button onclick="addWall()">ADD WALL</button>
+ </div>
 <label>Building Length</label>
 <input id="buildL" type="number" value="40">
 <label>Building Width</label>
@@ -95,7 +118,33 @@ function resize(){
 }
 new ResizeObserver(resize).observe(area);
 resize();
+window.addWall = function() {
+    const unit = document.getElementById('unit').value;
+    const factor = unit === 'ft' ? 0.3048 : 1;
 
+    const length = Number(document.getElementById('wallL').value) * factor;
+    const height = Number(document.getElementById('wallH').value) * factor;
+    const thickness = Number(document.getElementById('wallT').value) * factor;
+
+    const x = Number(document.getElementById('wallX').value) * factor;
+    const z = Number(document.getElementById('wallZ').value) * factor;
+
+    if (![length, height, thickness, x, z].every(Number.isFinite) ||
+        length <= 0 || height <= 0 || thickness <= 0) {
+        alert('Please enter valid wall dimensions.');
+        return;
+    }
+
+    const color = document.getElementById('wallColor').value;
+
+    const geometry = new THREE.BoxGeometry(length, height, thickness);
+    const material = new THREE.MeshStandardMaterial({ color: color });
+
+    const wall = new THREE.Mesh(geometry, material);
+    wall.position.set(x, height / 2, z);
+
+    model.add(wall);
+};
 function createBuilding(){
  const unit=document.getElementById('unit').value;
  const factor=unit==='ft'?0.3048:1;
