@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHON 3D | Architecture Studio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b0d12;
+    color: #f5f0e7;
+    font-family: Georgia, serif;
+}
+
+header {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #29251f;
+}
+
+.logo {
+    font-size: 27px;
+    letter-spacing: 4px;
+    color: #d8b77a;
+}
+
+nav a {
+    color: #ddd5c7;
+    text-decoration: none;
+    margin-left: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.hero {
+    min-height: 85vh;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.content {
+    max-width: 540px;
+}
+
+.tag {
+    color: #d8b77a;
+    letter-spacing: 4px;
+    font: 12px Arial;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.12;
+    font-weight: normal;
+    margin: 25px 0;
+}
+
+h1 span {
+    color: #d8b77a;
+}
+
+.description {
+    color: #aaa49a;
+    font: 15px/1.9 Arial;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 17px 30px;
+    background: #c7a66c;
+    color: #111;
+    text-decoration: none;
+    font: bold 12px Arial;
+    letter-spacing: 2px;
+}
+
+.preview {
+    width: 46%;
+    min-height: 370px;
+    border: 1px solid #655238;
+    background:
+    linear-gradient(145deg, #242b30, #10151b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.building {
+    width: 210px;
+    height: 210px;
+    background: #b4a58d;
+    transform: perspective(600px) rotateY(-25deg) rotateX(5deg);
+    box-shadow: 25px 25px 0 #65563f;
+    position: relative;
+}
+
+.building:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 30px;
+    top: -30px;
+    background: #e0d1b5;
+    transform: skewX(-45deg);
+    transform-origin: bottom;
+}
+
+.building:after {
+    content: "";
+    position: absolute;
+    right: -30px;
+    top: 0;
+    width: 30px;
+    height: 100%;
+    background: #78694f;
+    transform: skewY(-45deg);
+    transform-origin: left;
+}
+
+.window {
+    position: absolute;
+    width: 38px;
+    height: 55px;
+    background: #253b4b;
+    border: 3px solid #e2d3b8;
+}
+
+.w1 { top: 30px; left: 25px; }
+.w2 { top: 30px; right: 25px; }
+.w3 { bottom: 25px; left: 25px; }
+.w4 { bottom: 25px; right: 25px; }
+
+section.features {
+    padding: 70px 8%;
+    border-top: 1px solid #29251f;
+}
+
+.features h2 {
+    color: #d8b77a;
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    padding: 28px;
+    border: 1px solid #38332a;
+    background: #12151b;
+}
+
+.card h3 {
+    color: #d8b77a;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aaa49a;
+    font: 13px/1.7 Arial;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #777;
+    font: 12px Arial;
+    border-top: 1px solid #29251f;
+}
+
+@media(max-width: 750px) {
+    nav { display: none; }
+    .hero {
+        flex-direction: column;
+        padding-top: 65px;
+    }
+    .preview {
+        width: 100%;
+        min-height: 300px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ARCHON 3D</div>
+    <nav>
+        <a href="#">HOME</a>
+        <a href="#features">FEATURES</a>
+        <a href="#">ABOUT</a>
+    </nav>
+</header>
+
+<main>
+    <div class="hero">
+        <div class="content">
+            <div class="tag">THE FUTURE OF ARCHITECTURE</div>
+
+            <h1>Design Your<br><span>Dream Space.</span></h1>
+
+            <p class="description">
+                A next-generation architectural design studio.
+                Create, customize and visualize every part of
+                your building with intelligent design tools.
+            </p>
+
+            <a href="#features" class="btn">EXPLORE STUDIO →</a>
+        </div>
+
+        <div class="preview">
+            <div class="building">
+                <div class="window w1"></div>
+                <div class="window w2"></div>
+                <div class="window w3"></div>
+                <div class="window w4"></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="features" id="features">
+        <h2>One Studio. Unlimited Possibilities.</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>3D Architecture</h3>
+                <p>Create and customize buildings in three dimensions.</p>
+            </div>
+
+            <div class="card">
+                <h3>Voice Control</h3>
+                <p>Design using natural voice commands.</p>
+            </div>
+
+            <div class="card">
+                <h3>Manual Editing</h3>
+                <p>Select, move, resize and customize every component.</p>
+            </div>
+
+            <div class="card">
+                <h3>Materials & Colours</h3>
+                <p>Explore different materials and colour combinations.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    ARCHON 3D — IMAGINE. DESIGN. BUILD.
+</footer>
+
+</body>
+</html>
