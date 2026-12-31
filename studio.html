@@ -39,6 +39,21 @@ button{padding:12px;background:#c5a15b;color:#111;border:0;border-radius:7px;fon
 </select>
 </div>
 
+<label>Wall Colour</label>
+<input id="wallColor" type="color" value="#d9b66f">
+
+<button onclick="addWall()">ADD WALL</button>
+ </div>
+<label>Building Length</label>
+<input id="buildL" type="number" value="40">
+<label>Building Width</label>
+<input id="buildW" type="number" value="25">
+<label>Building Height</label>
+<input id="buildH" type="number" value="12">
+<button onclick="createBuilding()">CREATE 3D BUILDING</button>
+<button onclick="resetView()">RESET VIEW</button>
+<p class="note">Enter dimensions and create your first 3D building model.</p>
+</div>
 <div class="panel">
 <h3>02 — BUILDING DIMENSIONS</h3>
  <div class="panel">
@@ -58,23 +73,6 @@ button{padding:12px;background:#c5a15b;color:#111;border:0;border-radius:7px;fon
 
 <label>Position Z</label>
 <input id="wallZ" type="number" value="0">
-
-<label>Wall Colour</label>
-<input id="wallColor" type="color" value="#d9b66f">
-
-<button onclick="addWall()">ADD WALL</button>
- </div>
-<label>Building Length</label>
-<input id="buildL" type="number" value="40">
-<label>Building Width</label>
-<input id="buildW" type="number" value="25">
-<label>Building Height</label>
-<input id="buildH" type="number" value="12">
-<button onclick="createBuilding()">CREATE 3D BUILDING</button>
-<button onclick="resetView()">RESET VIEW</button>
-<p class="note">Enter dimensions and create your first 3D building model.</p>
-</div>
-
 <div class="panel">
 <h3>03 — LIVE 3D VIEW</h3>
 <div id="view"></div>
