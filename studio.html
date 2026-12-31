@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHON 3D | Design Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0e13;color:#eee7d9;font-family:Arial,sans-serif}
+header{padding:18px 22px;border-bottom:1px solid #3b3429;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#d5b477;font-family:Georgia,serif;letter-spacing:3px;font-size:21px}
+header a{color:#d5b477;text-decoration:none;font-size:13px}
+main{padding:22px;max-width:1200px;margin:auto}
+h1{font-family:Georgia,serif;font-weight:normal;color:#d5b477}
+.subtitle{color:#999;font-size:13px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:25px}
+.panel,.view{background:#141920;border:1px solid #38342c;border-radius:12px;padding:20px}
+h3{color:#d5b477;font-family:Georgia,serif;font-weight:normal}
+label{display:block;color:#aaa;font-size:12px;margin:16px 0 7px}
+input,select{width:100%;padding:12px;background:#090d12;border:1px solid #514637;border-radius:6px;color:white;font-size:14px}
+button{padding:13px;border:0;border-radius:6px;background:#c8a76d;color:#15120c;font-weight:bold;cursor:pointer}
+.actions{display:flex;gap:8px;margin-top:20px}
+.actions button{flex:1}
+.secondary{background:#282d34;color:#eee}
+#scene{width:100%;height:390px;background:linear-gradient(#1b2832,#10151b);border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+.status{color:#9bca9b;font-size:12px;margin-top:12px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}#scene{height:320px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ARCHON 3D</div>
+<a href="index.html">← HOME</a>
+</header>
+<main>
+<h1>Building Design Studio</h1>
+<p class="subtitle">Create your land model with precise dimensions.</p>
+
+<div class="layout">
+<section class="panel">
+<h3>01 — Land Dimensions</h3>
+
+<label>Land Length (feet)</label>
+<input id="length" type="number" value="60" min="1">
+
+<label>Land Width (feet)</label>
+<input id="width" type="number" value="40" min="1">
+
+<label>Land Height (feet)</label>
+<input id="height" type="number" value="1" min="0.1" step="0.1">
+
+<label>Measurement Unit</label>
+<select id="unit">
+<option value="feet">Feet</option>
+<option value="meters">Meters</option>
+</select>
+
+<div class="actions">
+<button onclick="createLand()">CREATE LAND</button>
+<button class="secondary" onclick="resetLand()">RESET</button>
+</div>
+
+<div class="status" id="status">Ready for dimensions.</div>
+</section>
+
+<section class="view">
+<h3>02 — 3D Preview</h3>
+<div id="scene">
+<canvas id="canvas"></canvas>
+</div>
+<p class="subtitle">Preview model — rotate and zoom controls will be added next.</p>
+</section>
+</div>
+</main>
+
+<script>
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+function drawLand(){
+const box=canvas.getBoundingClientRect();
+canvas.width=box.width*devicePixelRatio;
+canvas.height=box.height*devicePixelRatio;
+ctx.scale(devicePixelRatio,devicePixelRatio);
+
+const w=box.width,h=box.height;
+const L=Number(document.getElementById("length").value);
+const W=Number(document.getElementById("width").value);
+const H=Number(document.getElementById("height").value);
+
+if(L<=0||W<=0||H<=0||![L,W,H].every(Number.isFinite)){
+document.getElementById("status").textContent="Enter valid dimensions.";
+return;
+}
+
+const scale=Math.min(w/(L+W)*0.65,h/(L+W)*0.65);
+const a=L*scale,b=W*scale;
+const x=w/2,y=h/2;
+const dx=a*0.5,dy=a*0.25;
+const ex=b*0.5,ey=b*0.25;
+const thickness=Math.max(5,H*4);
+
+function poly(points,fill,stroke){
+ctx.beginPath();
+points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+ctx.closePath();
+ctx.fillStyle=fill;ctx.fill();
+ctx.strokeStyle=stroke;ctx.stroke();
+}
+
+poly([[x-dx,y+dy],[x,y+dy+ey],[x+ex,y-ey+dy],[x-dx+ex,y-ey]],"#77705c","#d6b879");
+poly([[x-dx,y+dy],[x,y+dy+ey],[x,y+dy+ey+thickness],[x-dx,y+dy+thickness]],"#655d4c","#b89a61");
+poly([[x,y+dy+ey],[x+ex,y-ey+dy],[x+ex,y-ey+dy+thickness],[x,y+dy+ey+thickness]],"#474b4b","#b89a61");
+
+ctx.fillStyle="#f0d49a";
+ctx.font="13px Arial";
+ctx.textAlign="center";
+ctx.fillText(L+" "+document.getElementById("unit").value,w/2,h-28);
+ctx.fillText(W+" "+document.getElementById("unit").value,w/2+ex+12,h/2);
+}
+
+function createLand(){
+drawLand();
+document.getElementById("status").textContent="Land preview generated successfully.";
+}
+
+function resetLand(){
+document.getElementById("length").value=60;
+document.getElementById("width").value=40;
+document.getElementById("height").value=1;
+createLand();
+}
+
+window.addEventListener("resize",drawLand);
+createLand();
+</script>
+</body>
+</html>
